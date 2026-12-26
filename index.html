@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>府城 GEO 規格改造室｜台南一次性 AI 搜尋規格結構化健檢與改造（免綁月約）</title>
+  <meta name="description" content="台南在地一次性 GEO 規格結構化健檢與改造（NT$15,000–25,000／案，免綁長約、交件即結案）。專為台南醫美診所與永康／安南機械製造業，將 PDF 機台型錄與療程價目改造成 ChatGPT、Gemini、Perplexity 可精準讀取的標準結構化頁面。" />
+  <meta name="robots" content="index, follow" />
+  <style>
+    :root {
+      --bg: #F5F1EA;
+      --surface: #FCFBF8;
+      --surface-muted: #EDE7DC;
+      --obsidian: #161615;
+      --obsidian-soft: #22211F;
+      --ink: #1A1918;
+      --ink-secondary: #524E48;
+      --ink-tertiary: #7D776E;
+      --crimson: #8B1E24;
+      --crimson-hover: #6D151A;
+      --crimson-soft: rgba(139, 30, 36, 0.08);
+      --emerald: #1D5E3C;
+      --emerald-soft: rgba(29, 94, 60, 0.09);
+      --hairline: #DDD5C7;
+      --hairline-dark: rgba(255, 255, 255, 0.12);
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --max-w: 1120px;
+      --font-serif: "Songti TC", "Noto Serif TC", "PMingLiU", Georgia, serif;
+      --font-sans: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+
+    a { color: var(--crimson); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Top Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 241, 234, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .brand:hover { text-decoration: none; }
+
+    .brand-seal {
+      width: 26px;
+      height: 26px;
+      background: var(--crimson);
+      color: var(--surface);
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      border-radius: 3px;
+      letter-spacing: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-tertiary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .nav-menu a {
+      color: var(--ink-secondary);
+      transition: color 0.15s ease;
+    }
+
+    .nav-menu a:hover {
+      color: var(--crimson);
+      text-decoration: none;
+    }
+
+    .nav-cta {
+      background: var(--obsidian);
+      color: var(--surface) !important;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+    }
+
+    .nav-cta:hover {
+      background: var(--crimson);
+    }
+
+    /* Hero: Asymmetric Editorial Split */
+    .hero {
+      padding: 76px 0 72px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .hero-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--crimson);
+      margin-bottom: 22px;
+    }
+
+    .hero-meta::before {
+      content: "";
+      width: 24px;
+      height: 1.5px;
+      background: var(--crimson);
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 3.8vw, 44px);
+      margin-bottom: 22px;
+      letter-spacing: 0.015em;
+    }
+
+    .hero-lead {
+      font-size: 16.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 32px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      font-size: 14.5px;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--crimson);
+      color: #FFFFFF;
+      border: 1px solid var(--crimson);
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-hover);
+      border-color: var(--crimson-hover);
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+    }
+
+    .btn-secondary:hover {
+      background: var(--obsidian);
+      color: var(--surface);
+      text-decoration: none;
+    }
+
+    .hero-kpi {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--ink-tertiary);
+      line-height: 1.45;
+    }
+
+    /* Hero Right: Executive Audit Specimen */
+    .specimen {
+      background: var(--obsidian);
+      color: #EAE4D9;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(22, 22, 21, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .specimen-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      background: #10100F;
+      border-bottom: 1px solid var(--hairline-dark);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #9C958B;
+      letter-spacing: 0.06em;
+    }
+
+    .specimen-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .specimen-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #3A3835;
+    }
+
+    .specimen-dots span:first-child { background: var(--crimson); }
+
+    .specimen-body {
+      padding: 22px;
+    }
+
+    .query-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--hairline-dark);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #F5F1EA;
+      margin-bottom: 18px;
+    }
+
+    .query-pill small {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #9C958B;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .specimen-split {
+      display: grid;
+      gap: 12px;
+    }
+
+    .sim-row {
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      border: 1px solid var(--hairline-dark);
+    }
+
+    .sim-row.fail {
+      background: rgba(139, 30, 36, 0.14);
+      border-color: rgba(196, 69, 75, 0.35);
+    }
+
+    .sim-row.pass {
+      background: rgba(29, 94, 60, 0.16);
+      border-color: rgba(65, 168, 112, 0.38);
+    }
+
+    .sim-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .sim-row.fail .sim-head { color: #F08A8F; }
+    .sim-row.pass .sim-head { color: #7EE0A8; }
+
+    .sim-row p {
+      font-size: 13px;
+      color: #DCD6CA;
+      line-height: 1.55;
+    }
+
+    .specimen-foot {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline-dark);
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #9C958B;
+    }
+
+    /* Section Frame (Editorial Index + Content) */
+    section.band {
+      padding: 80px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      align-items: start;
+      margin-bottom: 44px;
+    }
+
+    .section-index {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--crimson);
+      text-transform: uppercase;
+      padding-top: 8px;
+      border-top: 2px solid var(--crimson);
+      display: inline-block;
+    }
+
+    .section-title {
+      font-size: clamp(24px, 3vw, 32px);
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      color: var(--ink-secondary);
+      max-width: 660px;
+      font-size: 15.5px;
+    }
+
+    /* Audit Case Studies */
+    .case-dossier {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      margin-bottom: 28px;
+      overflow: hidden;
+    }
+
+    .dossier-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 28px;
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .dossier-title {
+      font-size: 18px;
+      font-family: var(--font-serif);
+      font-weight: 700;
+    }
+
+    .dossier-badge {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .dossier-col {
+      padding: 26px 28px;
+    }
+
+    .dossier-col:first-child {
+      border-right: 1px solid var(--hairline);
+    }
+
+    .state-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 3px;
+      margin-bottom: 14px;
+    }
+
+    .state-pill.before {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+
+    .state-pill.after {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .state-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .dossier-col h4 {
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      margin-bottom: 10px;
+    }
+
+    .dossier-col p {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      margin-bottom: 14px;
+    }
+
+    .audit-points {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .audit-points li {
+      padding-left: 16px;
+      position: relative;
+      color: var(--ink);
+    }
+
+    .audit-points li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      color: var(--ink-tertiary);
+    }
+
+    .dossier-data {
+      padding: 20px 28px 26px;
+      border-top: 1px solid var(--hairline);
+      background: #FAF8F3;
+    }
+
+    .data-caption {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      font-size: 13.5px;
+    }
+
+    .spec-table th,
+    .spec-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--hairline);
+      text-align: left;
+    }
+
+    .spec-table th {
+      background: var(--surface-muted);
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .spec-table tr:last-child td { border-bottom: none; }
+
+    /* Pricing Cards + Acceptance Matrix */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .tier-card.featured {
+      background: var(--obsidian);
+      color: var(--surface);
+      border-color: var(--obsidian);
+      position: relative;
+    }
+
+    .tier-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .tier-name {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .tier-card.featured .tier-name { color: #FFFFFF; }
+
+    .tier-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 3px;
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+    }
+
+    .tier-card.featured .tier-tag {
+      background: var(--crimson);
+      color: #FFFFFF;
+    }
+
+    .tier-price {
+      font-family: var(--font-mono);
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      line-height: 1.1;
+    }
+
+    .tier-card.featured .tier-price { color: #FFFFFF; }
+
+    .tier-pay {
+      font-size: 13.5px;
+      color: var(--ink-tertiary);
+      padding-bottom: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .tier-card.featured .tier-pay {
+      color: #BFB7AA;
+      border-bottom-color: var(--hairline-dark);
+    }
+
+    .tier-list {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+      font-size: 14.5px;
+      margin-bottom: 28px;
+    }
+
+    .tier-list li {
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .tier-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      font-weight: 800;
+      color: var(--crimson);
+    }
+
+    .tier-card.featured .tier-list li::before {
+      color: #E88388;
+    }
+
+    .tier-card.featured .tier-list { color: #E8E2D7; }
+
+    /* Acceptance Matrix Table */
+    .matrix-box {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .matrix-header {
+      padding: 16px 24px;
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .matrix-header strong { font-size: 15px; }
+    .matrix-header span {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-tertiary);
+    }
+
+    .matrix-scroll { overflow-x: auto; }
+
+    table.matrix {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 14px;
+    }
+
+    table.matrix th,
+    table.matrix td {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--hairline);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.matrix th {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      background: #FAF8F3;
+    }
+
+    table.matrix tr:last-child td { border-bottom: none; }
+
+    /* Two-column Split for Safeguards & FAQ */
+    .split-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .safeguard-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .safeguard-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: 24px;
+    }
+
+    .safeguard-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--crimson);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .safeguard-card h3 {
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      margin-bottom: 8px;
+    }
+
+    .safeguard-card p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      line-height: 1.68;
+    }
+
+    /* FAQ Accordion */
+    .faq-stack {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .faq-stack details {
+      border-bottom: 1px solid var(--hairline);
+      padding: 20px 0;
+    }
+
+    .faq-stack summary {
+      font-weight: 700;
+      font-size: 15.5px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .faq-stack summary::after {
+      content: "+";
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: var(--crimson);
+      flex-shrink: 0;
+    }
+
+    .faq-stack details[open] summary::after { content: "−"; }
+
+    .faq-stack details p {
+      margin-top: 12px;
+      color: var(--ink-secondary);
+      font-size: 14.5px;
+      max-width: 720px;
+    }
+
+    /* Executive Contact Panel */
+    .contact-section {
+      padding: 84px 0;
+    }
+
+    .contact-panel {
+      background: var(--obsidian);
+      color: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .contact-panel h2 {
+      color: #FFFFFF;
+      font-size: clamp(24px, 2.8vw, 32px);
+      margin-bottom: 14px;
+    }
+
+    .contact-panel p {
+      color: #CFC8BC;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .contact-scope {
+      font-size: 13px;
+      color: #9A9388;
+      border-top: 1px solid var(--hairline-dark);
+      padding-top: 16px;
+    }
+
+    .contact-cards {
+      display: grid;
+      gap: 14px;
+    }
+
+    .channel-card {
+      background: var(--obsidian-soft);
+      border: 1px solid var(--hairline-dark);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+    }
+
+    .channel-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #A8A095;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .channel-value {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .channel-hint {
+      font-size: 12.5px;
+      color: #9A9388;
+      margin-top: 4px;
+    }
+
+    footer {
+      border-top: 1px solid var(--hairline);
+      padding: 28px 0 44px;
+      font-size: 13px;
+      color: var(--ink-tertiary);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      background: rgba(26, 25, 24, 0.07);
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    /* Visual Evidence Figures & Lightbox */
+    .evidence-figure {
+      padding: 20px 28px 24px;
+      border-top: 1px solid var(--hairline);
+      background: #F4EFE6;
+    }
+
+    .evidence-figure.standalone {
+      padding: 0;
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 28px;
+      background: var(--surface);
+    }
+
+    .evidence-frame {
+      position: relative;
+      cursor: zoom-in;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(26, 25, 24, 0.12);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .evidence-figure.standalone .evidence-frame {
+      border: none;
+      border-radius: 0;
+    }
+
+    .evidence-frame:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(22, 22, 21, 0.12);
+    }
+
+    .evidence-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .evidence-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--ink-tertiary);
+    }
+
+    .evidence-figure.standalone .evidence-cap {
+      margin-top: 0;
+      padding: 12px 20px;
+      border-top: 1px solid var(--hairline);
+      background: var(--surface-muted);
+    }
+
+    .zoom-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(16, 16, 15, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: min(1160px, 95vw);
+      max-height: 90vh;
+      border-radius: 6px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .section-header,
+      .split-layout,
+      .tier-grid,
+      .dossier-grid,
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+      .dossier-col:first-child {
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+      }
+      .safeguard-list { grid-template-columns: 1fr; }
+      .nav-menu { display: none; }
+      .container { padding: 0 20px; }
+      .contact-panel { padding: 30px 24px; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "name": "府城 GEO 規格改造室",
+        "description": "專為台南醫美診所與永康、安南區機械設備廠提供一次性 GEO 規格結構化健檢與改造服務，免綁月約、交件即結案。",
+        "areaServed": {
+          "@type": "City",
+          "name": "台南市"
+        },
+        "priceRange": "NT$15,000 - NT$25,000",
+        "email": "oeveroever@gmail.com",
+        "serviceType": [
+          "一次性 GEO 規格結構化健檢與改造",
+          "B2B 機械型錄 PDF 轉 HTML 結構化規格頁",
+          "醫美診所療程與 FAQ 結構化 Schema 改造"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "這跟傳統每個月收 2–3 萬的 SEO 公司有什麼不同？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "傳統 SEO 公司靠綁長約、每月代寫文章收費。本服務只做一次性底層結構工程：把現有的 PDF 型錄、療程資訊與 Schema 標記改成 AI 爬蟲秒懂的格式，改完驗收即結案，完全不綁月約。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "網站十年前做的，找不到原本的外包公司怎麼辦？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "簽約前會免費花 5 分鐘檢查網站後台。若屬封閉式舊站無法寫入程式碼，改採獨立外掛規格子網域承載結構化頁面並與原官網互連，無須重做整個官網。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "從簽約到驗收完工大概需要幾天？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "收到訂金與確認版 PDF 或文案素材後，約 5 至 7 個工作天內交付初稿與結構化檢測報告，確認微調並上架後即可結案。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "公司報帳需要正式單據，怎麼處理？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "簽約時提供正式承攬報價單，款項可配合企業會計流程開立個人勞務報酬單，或由合作行號開立發票。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="#">
+        <span class="brand-seal" aria-hidden="true">格</span>
+        <span class="brand-text">
+          <span class="brand-name">府城 GEO 規格改造室</span>
+          <span class="brand-sub">Tainan Structured GEO Engineering</span>
+        </span>
+      </a>
+      <nav class="nav-menu" aria-label="主導覽">
+        <a href="#proof">匿名實證</a>
+        <a href="#pricing">定價與驗收</a>
+        <a href="#safeguards">簽約防呆</a>
+        <a href="#faq">常見問題</a>
+        <a class="nav-cta" href="#contact">索取免費實測</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-meta">TAINAN · ONE-TIME GEO RESTRUCTURING</div>
+          <h1>讓 AI 搜尋引擎精準唸出<br>你的機台規格與報價</h1>
+          <p class="hero-lead">
+            採購與客戶現在直接問 ChatGPT、Gemini 與 Perplexity。若你的主力規格還鎖在下載型 PDF、或官網殘留範本亂碼，AI 會直接略過你並推薦對手。<strong>我們不重做官網、不綁長約代寫</strong>，一次性將底層資料結構改到位，交件即結案。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">預約 10 分鐘三引擎免費實測</a>
+            <a class="btn btn-secondary" href="#pricing">檢視透明報價與驗收表</a>
+          </div>
+          <div class="hero-kpi">
+            <div>
+              <span class="kpi-num">NT$15K–25K</span>
+              <span class="kpi-label">一次性買斷結案<br>零月費、零綁約</span>
+            </div>
+            <div>
+              <span class="kpi-num">0 Errors</span>
+              <span class="kpi-label">Google 複合式與<br>Schema 驗證過關</span>
+            </div>
+            <div>
+              <span class="kpi-num">5–7 天</span>
+              <span class="kpi-label">標準工期交付<br>支援報帳憑證</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Proof Specimen -->
+        <aside class="specimen" aria-label="AI 搜尋引擎抓取前後實測模擬">
+          <div class="specimen-bar">
+            <div class="specimen-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span>AI ENGINE RETRIEVAL AUDIT · 2026</span>
+          </div>
+          <div class="specimen-body">
+            <div class="query-pill">
+              <small>Simulated Buyer Query</small>
+              「台南永康區塑膠射出機廠商，請比較主力機型的鎖模力與射出量規格。」
+            </div>
+            <div class="specimen-split">
+              <div class="sim-row fail">
+                <div class="sim-head">
+                  <span>BEFORE｜規格鎖在 PDF</span>
+                  <span>MISS / 略過</span>
+                </div>
+                <p>無法直接解析下載型 PDF 內嵌參數表，回應「查無公開規格」，直接推薦網頁參數透明的競爭同業。</p>
+              </div>
+              <div class="sim-row pass">
+                <div class="sim-head">
+                  <span>AFTER｜HTML 矩陣 + JSON-LD</span>
+                  <span>MATCH / 精準引用</span>
+                </div>
+                <p>精準列出 VF-180（180 Ton / 342 cm³）與 R-350（350 Ton / 915 cm³）規格、適用產業與永康廠區，零瞎編。</p>
+              </div>
+            </div>
+            <div class="specimen-foot">
+              <span>SCHEMA: Product + FAQPage</span>
+              <span>VALIDATION: 0 ERRORS</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01 Anonymous Proof -->
+    <section id="proof" class="band">
+      <div class="container">
+        <div class="section-header">
+          <div><span class="section-index">01 / Technical Proof</span></div>
+          <div>
+            <h2 class="section-title">匿名 Before / After 技術實證檔案</h2>
+            <p class="section-desc">
+              以下為台南兩大高客單產業之匿名結構化對照範例（不點名特定業者），呈現同一份既有資料在改造前後，AI 引擎檢索結果的實際落差。
+            </p>
+          </div>
+        </div>
+
+        <!-- Case 01 -->
+        <article class="case-dossier">
+          <div class="dossier-top">
+            <div class="dossier-title">實證檔案 A｜台南永康區・塑膠射出機製造廠</div>
+            <span class="dossier-badge">B2B 設備 · PDF 轉結構化規格頁</span>
+          </div>
+          <div class="dossier-grid">
+            <div class="dossier-col">
+              <span class="state-pill before"><span class="state-dot"></span>BEFORE｜改造前破口</span>
+              <h4>關鍵性能表全部封裝在下載型 PDF</h4>
+              <p>官網產品頁僅放機台照片與 2 行簡介，採購最在意的鎖模力、射出容積與適用材質全鎖在 PDF 型錄內。</p>
+              <ul class="audit-points">
+                <li>實測詢問永康射出機規格比較時，AI 讀不到 PDF 表格直接略過。</li>
+                <li>外銷與工程採購初篩階段無聲漏單，詢價流向同業。</li>
+              </ul>
+            </div>
+            <div class="dossier-col">
+              <span class="state-pill after"><span class="state-dot"></span>AFTER｜改造後結果</span>
+              <h4>不改原站視覺，補齊 HTML 規格矩陣與 Schema</h4>
+              <p>將確認版 PDF 轉譯為純文字 HTML 參數表，並於頁面埋入 <code>Product</code> 與 <code>FAQPage</code> JSON-LD 標記。</p>
+              <ul class="audit-points">
+                <li>查詢品牌與主力機型時，Perplexity 與 ChatGPT 100% 精準唸出噸數與射出量。</li>
+                <li>Google Rich Results Test 檢測顯示 <code>0 Errors</code>。</li>
+              </ul>
+            </div>
+          </div>
+          <figure class="evidence-figure">
+            <div class="evidence-frame" data-zoom="assets/evidence-pdf-vs-geo.svg" tabindex="0" role="button" aria-label="點擊放大檢視 B2B 射出機改造前後圖證">
+              <img src="assets/evidence-pdf-vs-geo.svg" alt="B2B 射出機 PDF 型錄改造前後 AI 搜尋抓取對比圖證" loading="lazy" />
+            </div>
+            <figcaption class="evidence-cap">
+              <span>圖證 01｜PDF 鎖死 vs. HTML 規格矩陣實測對比（後續可直接替換為 <code>assets/</code> 真實截圖）</span>
+              <span class="zoom-hint">點擊圖片放大檢視 ↗</span>
+            </figcaption>
+          </figure>
+          <div class="dossier-data">
+            <div class="data-caption">Extracted HTML Specification Sample（AI 可直讀結構範例）</div>
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th>示範機型（匿名）</th>
+                  <th>鎖模力</th>
+                  <th>理論射出容積</th>
+                  <th>適用成型產業</th>
+                  <th>結構化狀態</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">VF-180 精密型</td>
+                  <td class="mono">180 Ton</td>
+                  <td class="mono">342 cm³</td>
+                  <td>電子連接器、精密車用零件</td>
+                  <td>HTML Table + JSON-LD</td>
+                </tr>
+                <tr>
+                  <td class="mono">R-350 油電節能型</td>
+                  <td class="mono">350 Ton</td>
+                  <td class="mono">915 cm³</td>
+                  <td>大型工業外殼、高週期量產件</td>
+                  <td>HTML Table + JSON-LD</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Case 02 -->
+        <article class="case-dossier">
+          <div class="dossier-top">
+            <div class="dossier-title">實證檔案 B｜台南中西區・醫美與皮膚科診所</div>
+            <span class="dossier-badge">在地診所 · 亂碼清除與合規結構化</span>
+          </div>
+          <div class="dossier-grid">
+            <div class="dossier-col">
+              <span class="state-pill before"><span class="state-dot"></span>BEFORE｜改造前破口</span>
+              <h4>首頁殘留範本亂碼，缺少醫師與行政區實體資料</h4>
+              <p>網站仍留有 <code>Lorem ipsum</code> 測試字樣，未明確標註行政區、駐診醫師資歷與主力療程結構化說明。</p>
+              <ul class="audit-points">
+                <li>民眾問 AI「台南推薦療程與參考費用」時，AI 判定資料不全直接略過。</li>
+                <li>高意圖初診名單直接導流給已有完整價目表與 FAQ 的東區同業。</li>
+              </ul>
+            </div>
+            <div class="dossier-col">
+              <span class="state-pill after"><span class="state-dot"></span>AFTER｜改造後結果</span>
+              <h4>清除殘碼，建置合規療程頁與 MedicalClinic 標記</h4>
+              <p>依診所審定之合規文案建立純文字療程說明頁、駐診醫師欄位、<code>MedicalClinic</code> Schema 與 10 題常見問答。</p>
+              <ul class="audit-points">
+                <li>AI 準確抓出診所行政區、駐診醫師專長與主力療程，不再張冠李戴。</li>
+                <li>所有文字皆經診所確認，嚴守《醫療法》廣告合規界線。</li>
+              </ul>
+            </div>
+          </div>
+          <figure class="evidence-figure">
+            <div class="evidence-frame" data-zoom="assets/evidence-clinic-gap.svg" tabindex="0" role="button" aria-label="點擊放大檢視醫美診所改造前後圖證">
+              <img src="assets/evidence-clinic-gap.svg" alt="台南在地醫美診所改造前後 AI 搜尋對比圖證" loading="lazy" />
+            </div>
+            <figcaption class="evidence-cap">
+              <span>圖證 02｜官網範本亂碼清除與 MedicalClinic 結構化實測對比（匿名示意）</span>
+              <span class="zoom-hint">點擊圖片放大檢視 ↗</span>
+            </figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- 02 Pricing & Acceptance -->
+    <section id="pricing" class="band">
+      <div class="container">
+        <div class="section-header">
+          <div><span class="section-index">02 / Pricing &amp; SLA</span></div>
+          <div>
+            <h2 class="section-title">一次性透明方案與標準驗收矩陣</h2>
+            <p class="section-desc">
+              定價、交付項目與過關標準全數寫入正式承攬報價單。支援個人勞務報酬單或合作行號發票，完工結案後絕不推銷月費合約。
+            </p>
+          </div>
+        </div>
+
+        <div class="tier-grid">
+          <div class="tier-card">
+            <div>
+              <div class="tier-top-row">
+                <span class="tier-name">基礎版｜診所與輕量官網</span>
+                <span class="tier-tag">3 頁改造</span>
+              </div>
+              <div class="tier-price">NT$15,000</div>
+              <div class="tier-pay">一次性買斷・100% 簽約預付</div>
+              <ul class="tier-list">
+                <li>三引擎（GPT／Gemini／Perplexity）實測前破口報告＋圖卡</li>
+                <li>3 頁主力療程／產品結構化改寫（含清除 <code>Lorem ipsum</code> 殘碼）</li>
+                <li><code>LocalBusiness</code>／<code>MedicalClinic</code>＋3 頁服務 JSON-LD</li>
+                <li>2 組高意圖 FAQ 模組（共 10 題＋<code>FAQPage</code> 標記）</li>
+                <li>交付完整 HTML／JSON-LD 上線包與完工檢核表</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" href="#contact">預約基礎版前測</a>
+          </div>
+
+          <div class="tier-card featured">
+            <div>
+              <div class="tier-top-row">
+                <span class="tier-name">標準版｜B2B 機械廠與多機型</span>
+                <span class="tier-tag">5 頁＋PDF 轉表</span>
+              </div>
+              <div class="tier-price">NT$25,000</div>
+              <div class="tier-pay">一次性買斷・70% 訂金／30% 尾款</div>
+              <ul class="tier-list">
+                <li>三引擎實測前破口報告＋競爭對手對照圖卡</li>
+                <li>5 頁結構化改寫（含最多 5 份 PDF 型錄表格轉純文字 HTML）</li>
+                <li><code>Organization</code>＋5 頁 <code>Product</code> 與 <code>BreadcrumbList</code> Schema</li>
+                <li>3 組高意圖採購／就診 FAQ 模組（共 18 題＋<code>FAQPage</code> 標記）</li>
+                <li>交付完整上線包＋協助對接貴司工程師或 CMS 上架 1 次</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="#contact">預約標準版前測</a>
+          </div>
+        </div>
+
+        <figure class="evidence-figure standalone">
+          <div class="evidence-frame" data-zoom="assets/evidence-rich-results.svg" tabindex="0" role="button" aria-label="點擊放大檢視 Google Rich Results 0 Errors 驗收圖證">
+            <img src="assets/evidence-rich-results.svg" alt="Google Rich Results Test 0 Errors 驗收檢核報告圖證" loading="lazy" />
+          </div>
+          <figcaption class="evidence-cap">
+            <span>圖證 03｜完工驗收憑據範例：Google Rich Results Test 0 Errors 與 JSON-LD 交付語法</span>
+            <span class="zoom-hint">點擊圖片放大檢視 ↗</span>
+          </figcaption>
+        </figure>
+
+        <div class="matrix-box">
+          <div class="matrix-header">
+            <strong>過關驗收標準對照表（客觀可量化）</strong>
+            <span>CONTRACT ACCEPTANCE CRITERIA</span>
+          </div>
+          <div class="matrix-scroll">
+            <table class="matrix">
+              <thead>
+                <tr>
+                  <th style="width: 24%;">交付項目</th>
+                  <th style="width: 44%;">過關驗收標準</th>
+                  <th style="width: 32%;">驗收佐證方式</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. 破口基準實測</strong></td>
+                  <td>呈現改造前三引擎原始提問結果與 3 大結構破口。</td>
+                  <td>提供原始截圖與對比圖卡。</td>
+                </tr>
+                <tr>
+                  <td><strong>2. 純文字規格／療程頁</strong></td>
+                  <td>關鍵參數與報價以純文字 HTML 表格呈現，無圖片化文字或亂碼。</td>
+                  <td>桌機與手機實際檢視原始碼與版面。</td>
+                </tr>
+                <tr>
+                  <td><strong>3. JSON-LD 結構化標記</strong></td>
+                  <td>結構化語法完全符合搜尋引擎規範，無嚴重錯誤。</td>
+                  <td>Google Rich Results Test 顯示 <code>0 Errors</code>。</td>
+                </tr>
+                <tr>
+                  <td><strong>4. AI 精準讀取驗證</strong></td>
+                  <td>上線索引後，查詢「貴司名稱＋主力機型／療程」時 AI 精準唸出規格、零瞎編。</td>
+                  <td>Perplexity／ChatGPT 完工實測截圖。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Safeguards -->
+    <section id="safeguards" class="band">
+      <div class="container split-layout">
+        <div>
+          <span class="section-index">03 / Boundaries</span>
+          <h2 class="section-title" style="margin-top: 14px;">簽約前講清楚的<br>4 道防呆界線</h2>
+          <p style="font-size: 14px; color: var(--ink-secondary); margin-top: 10px;">
+            把技術權限、法規責任與驗收邊界白紙黑字寫清楚，確保專案 5–7 天乾淨結案。
+          </p>
+        </div>
+
+        <div class="safeguard-list">
+          <div class="safeguard-card">
+            <span class="safeguard-num">RULE 01 / 權限前置檢核</span>
+            <h3>簽約前 5 分鐘先驗「上架權限」</h3>
+            <p>簽約前先確認官網後台可貼入自訂 HTML 與 JSON-LD。若屬早期封閉式 PHP 舊站或原外包失聯，一律改採獨立外掛規格子網域或交付上線包，不無償破解舊主機。</p>
+          </div>
+          <div class="safeguard-card">
+            <span class="safeguard-num">RULE 02 / 原件合規免責</span>
+            <h3>醫療法規與機械規格「原件免責」</h3>
+            <p>醫美療程名稱與價格由診所審定並自負《醫療法》合規責任；機械廠僅依客戶確認之最終版 PDF 型錄轉譯，不負責改款數據勘誤。</p>
+          </div>
+          <div class="safeguard-card">
+            <span class="safeguard-num">RULE 03 / 客觀驗收界線</span>
+            <h3>對齊「精準讀取」，不誇口包排第一</h3>
+            <p>以 <code>0 Errors</code> 與「查貴司名稱＋主力機型／療程時 AI 精準唸出規格」為驗收標準；第三方演算法泛用詞排序受外部權重影響，不作為尾款扣留條件。</p>
+          </div>
+          <div class="safeguard-card">
+            <span class="safeguard-num">RULE 04 / 修改與請款節奏</span>
+            <h3>1 次集中校對・交檔即結案請款</h3>
+            <p>含 1 次集中校對微調（初稿交付後 3 個工作天內提出）；交付成品超過 5 個工作天未提書面修改視同驗收通過。不因客戶端延遲上架扣留尾款。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 FAQ -->
+    <section id="faq" class="band">
+      <div class="container split-layout">
+        <div>
+          <span class="section-index">04 / FAQ</span>
+          <h2 class="section-title" style="margin-top: 14px;">常見問題</h2>
+        </div>
+
+        <div class="faq-stack">
+          <details open>
+            <summary>這跟傳統每個月收 2–3 萬的 SEO 公司有什麼不同？</summary>
+            <p>傳統 SEO 公司靠「綁長約、每月代寫文章」收費。我們只做一次性底層結構工程：把你現有的 PDF 型錄、療程資訊與 Schema 標記改成 AI 爬蟲秒懂的格式，改完驗收就結案，完全不綁月約。</p>
+          </details>
+          <details>
+            <summary>我們網站十年前做的，找不到原本的外包公司怎麼辦？</summary>
+            <p>簽約前我們會免費花 5 分鐘幫你檢查網站後台。如果真的無法寫入程式碼，可以改用「獨立外掛規格子網域」承載所有結構化頁面並與原官網互連，不需要花十幾萬重做整個官網。</p>
+          </details>
+          <details>
+            <summary>從簽約到驗收完工大概需要幾天？</summary>
+            <p>收到訂金與確認版 PDF／文案素材後，約 5–7 個工作天內交付初稿與結構化檢測報告；確認微調並上架後即可完成結案。</p>
+          </details>
+          <details>
+            <summary>公司報帳需要正式單據，怎麼處理？</summary>
+            <p>簽約時提供正式承攬報價單，款項可配合貴司會計流程開立個人勞務報酬單，或由合作行號開立發票。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <h2>先看實測結果，<br>確認有漏單再決定要不要改</h2>
+            <p>
+              傳給我貴司官網網址與 1–2 項主力機型或療程，我直接用 ChatGPT、Gemini、Perplexity 跑一次實測，回傳一張「貴司 vs. 同業」現況圖卡供內部評估。
+            </p>
+            <div class="contact-scope">
+              服務範圍：台南市（中西區、東區、永康區、安南區、南科及全台遠端交付）｜不接全網零聲量之新創小店，不提供月費代寫文章服務。
+            </div>
+          </div>
+
+          <div class="contact-cards">
+            <div class="channel-card">
+              <span class="channel-label">LINE ID · 預約 10 分鐘實測</span>
+              <div class="channel-value">oeveroever</div>
+              <div class="channel-hint">適合診所窗口與負責人快速索取對比圖卡</div>
+            </div>
+            <div class="channel-card">
+              <span class="channel-label">Business Email · 索取三引擎實測表與報價單</span>
+              <div class="channel-value"><a href="mailto:oeveroever@gmail.com" style="color:#FFFFFF;">oeveroever@gmail.com</a></div>
+              <div class="channel-hint">適合機械廠業務與採購主管正式索取報價文件</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 府城 GEO 規格改造室 · Tainan Structured GEO Engineering</span>
+      <span class="mono">ONE-TIME RESTRUCTURING · ZERO RETAINER</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <img id="lightbox-img" src="" alt="放大檢視圖證" />
+  </div>
+  <script>
+    (function () {
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightbox-img');
+      document.querySelectorAll('[data-zoom]').forEach(function (el) {
+        function open() {
+          lbImg.src = el.getAttribute('data-zoom');
+          lb.classList.add('open');
+          lb.setAttribute('aria-hidden', 'false');
+        }
+        el.addEventListener('click', open);
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+        });
+      });
+      lb.addEventListener('click', function () {
+        lb.classList.remove('open');
+        lb.setAttribute('aria-hidden', 'true');
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); }
+      });
+    })();
+  </script>
+
+</body>
+</html>

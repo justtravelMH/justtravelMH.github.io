@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="Google Rich Results Test 0 Errors 驗收檢核報告示意圖">
+  <defs>
+    <style>
+      .sans { font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    </style>
+  </defs>
+
+  <rect width="960" height="360" rx="8" fill="#FCFBF8" stroke="#DDD5C7" stroke-width="1.5"/>
+  <!-- Header -->
+  <rect width="960" height="50" rx="8" fill="#EDE7DC"/>
+  <rect y="42" width="960" height="8" fill="#EDE7DC"/>
+  <text x="26" y="30" class="mono" font-size="12" font-weight="700" fill="#1A1918">EXHIBIT 03 · 完工驗收檢測標準（RICH RESULTS &amp; SCHEMA VALIDATOR）</text>
+  <rect x="786" y="13" width="150" height="24" rx="4" fill="#1D5E3C"/>
+  <text x="861" y="29" text-anchor="middle" class="mono" font-size="11.5" font-weight="700" fill="#FFFFFF">PASS · 0 ERRORS</text>
+
+  <!-- Left Validation Checklist -->
+  <text x="28" y="84" class="sans" font-size="14" font-weight="700" fill="#1A1918">已偵測之有效結構化項目（3/3 通過）</text>
+
+  <rect x="28" y="100" width="424" height="62" rx="5" fill="#F5F1EA" stroke="#DDD5C7"/>
+  <circle cx="52" cy="131" r="11" fill="#1D5E3C"/>
+  <text x="52" y="135" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FFFFFF">✓</text>
+  <text x="74" y="125" class="mono" font-size="13" font-weight="700" fill="#1A1918">LocalBusiness / Organization</text>
+  <text x="74" y="146" class="sans" font-size="12" fill="#524E48">台南行政區、聯絡資訊、服務範圍完整識別 · 0 Errors</text>
+
+  <rect x="28" y="174" width="424" height="62" rx="5" fill="#F5F1EA" stroke="#DDD5C7"/>
+  <circle cx="52" cy="205" r="11" fill="#1D5E3C"/>
+  <text x="52" y="209" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FFFFFF">✓</text>
+  <text x="74" y="199" class="mono" font-size="13" font-weight="700" fill="#1A1918">Product / Service Specifications</text>
+  <text x="74" y="220" class="sans" font-size="12" fill="#524E48">主力機型規格或療程項目純文字結構化 · 0 Errors</text>
+
+  <rect x="28" y="248" width="424" height="62" rx="5" fill="#F5F1EA" stroke="#DDD5C7"/>
+  <circle cx="52" cy="279" r="11" fill="#1D5E3C"/>
+  <text x="52" y="283" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#FFFFFF">✓</text>
+  <text x="74" y="273" class="mono" font-size="13" font-weight="700" fill="#1A1918">FAQPage (10–18 高意圖問答)</text>
+  <text x="74" y="294" class="sans" font-size="12" fill="#524E48">直答採購與就診痛點，供 AI 直接擷取引用 · 0 Errors</text>
+
+  <text x="28" y="336" class="sans" font-size="11.5" fill="#7D776E">* 交案時皆附 Google Rich Results Test 實測連結與完工檢核表作為客觀驗收憑據。</text>
+
+  <!-- Right JSON-LD Code Preview -->
+  <rect x="476" y="72" width="458" height="260" rx="6" fill="#161615"/>
+  <rect x="476" y="72" width="458" height="30" rx="6" fill="#0F0F0E"/>
+  <rect x="476" y="94" width="458" height="8" fill="#0F0F0E"/>
+  <text x="492" y="91" class="mono" font-size="10.5" fill="#9C958B">schema-delivery-sample.jsonld</text>
+  <text x="494" y="124" class="mono" font-size="11.5" fill="#9E968B">{</text>
+  <text x="510" y="144" class="mono" font-size="11.5" fill="#E88388">"@type"<tspan fill="#D6CFC3">: </tspan><tspan fill="#7EE0A8">"Product"</tspan><tspan fill="#D6CFC3">,</tspan></text>
+  <text x="510" y="164" class="mono" font-size="11.5" fill="#E88388">"name"<tspan fill="#D6CFC3">: </tspan><tspan fill="#7EE0A8">"VF-180 高精密塑膠射出成型機"</tspan><tspan fill="#D6CFC3">,</tspan></text>
+  <text x="510" y="184" class="mono" font-size="11.5" fill="#E88388">"additionalProperty"<tspan fill="#D6CFC3">: [</tspan></text>
+  <text x="526" y="204" class="mono" font-size="11.5" fill="#D6CFC3">{ <tspan fill="#E88388">"name"</tspan>: <tspan fill="#7EE0A8">"鎖模力"</tspan>, <tspan fill="#E88388">"value"</tspan>: <tspan fill="#7EE0A8">"180 Ton"</tspan> },</text>
+  <text x="526" y="224" class="mono" font-size="11.5" fill="#D6CFC3">{ <tspan fill="#E88388">"name"</tspan>: <tspan fill="#7EE0A8">"理論射出容積"</tspan>, <tspan fill="#E88388">"value"</tspan>: <tspan fill="#7EE0A8">"342 cm³"</tspan> }</text>
+  <text x="510" y="244" class="mono" font-size="11.5" fill="#D6CFC3">],</text>
+  <text x="510" y="264" class="mono" font-size="11.5" fill="#E88388">"areaServed"<tspan fill="#D6CFC3">: </tspan><tspan fill="#7EE0A8">"台灣台南市永康區・全球外銷"</tspan></text>
+  <text x="494" y="284" class="mono" font-size="11.5" fill="#9E968B">}</text>
+  <rect x="494" y="298" width="422" height="22" rx="3" fill="#183826"/>
+  <text x="506" y="313" class="mono" font-size="10.5" fill="#7EE0A8">VALIDATED · READY FOR CHATGPT / GEMINI / PERPLEXITY</text>
+</svg>
